@@ -265,8 +265,56 @@ tested wherever schools are compared.
 | 12 | SciPy paired t-test | Did schools change since baseline? | ELA −2.4 pp (t = −8.4), Math +6.8 pp (t = 19.5), Science +11.1 pp (t = 25.0); all p < 0.001 |
 | 13 | SciPy one-way ANOVA | Do boroughs differ? | F = 23.1 ELA, 29.1 Math, 18.4 Science; all p < 0.001 |
 
-The attention rule (section 7) is: school-level overall result, 2026, 50+ tested, not suppressed;
-flagged if in the bottom 10% of schools for that subject (`NTILE(10) = 1`) or down 10+ points from 2025.
+### Methods explained
+
+All four methods below work on the same school-level data: each school's overall result (All Students,
+All Grades), limited to schools with **50+ students tested** in that subject — smaller schools swing too
+much year to year to compare fairly.
+
+**1. Flag rule (schools needing attention).** Each school is checked separately for each subject in
+2026 and flagged if either condition holds:
+
+* **Bottom 10%** — rank all schools from lowest to highest % proficient, split them into 10 equal groups
+  (SQL `NTILE(10)`), and flag the lowest group.
+* **10+ point drop** — % proficient fell 10 or more points from 2025 (schools without a 2025 result can't
+  trigger this).
+
+Result: 708 school-subject flags covering **525 schools** — 281 bottom-10% flags, 505 drop flags, and 78
+flags meeting both (69 schools).
+
+**2. Paired t-test — did schools really change?** Compares each school with itself, first comparable
+year vs. 2026 (`scipy.stats.ttest_rel`), for schools with 50+ tested in both years, and tests whether
+the average change differs from zero.
+
+| Subject | Years | Schools | Average change | t | p |
+| --- | --- | --- | --- | --- | --- |
+| ELA | 2023→2026 | 1,064 | −2.4 pp | −8.4 | < 0.001 |
+| Math | 2023→2026 | 1,018 | +6.8 pp | 19.5 | < 0.001 |
+| Science | 2024→2026 | 574 | +11.1 pp | 25.0 | < 0.001 |
+
+All three changes are real across schools, not driven by a few outliers — including the ELA decline.
+
+**3. One-way ANOVA — do boroughs differ?** Groups the 2026 school percentages by borough (from the DBN
+letter) and tests whether the five borough averages are equal (`scipy.stats.f_oneway`). F = 23.1 (ELA),
+29.1 (Math), 18.4 (Science), all p < 0.001, so the boroughs genuinely differ. With 1,000+ schools even
+modest differences are significant: the test confirms the differences exist, while the borough table
+shows how large they are.
+
+**4. Regression — how much does student population explain?** A linear regression per subject
+(`scikit-learn`), 2026. Outcome: school % proficient. Predictors: the school's share of tested students
+who are economically disadvantaged, students with disabilities, and current English Language Learners.
+
+* Population explains most of the variation between schools: R² = 0.70 ELA (1,072 schools), 0.55 Math
+  (1,058), 0.53 Science (607).
+* Each +10 points share of students with disabilities goes with **−7 to −8 points** of proficiency (the
+  largest effect); economically disadvantaged about −4; current ELLs −3 to −6.
+* Comparing each school's actual result with its prediction finds schools **beating or missing the odds**
+  — e.g. P.S./M.S. 004 Crotona Park West scored 98% in ELA against ~44% predicted.
+* Correlation, not cause: the model omits school size, curriculum and staffing.
+
+**Why all four:** the flag rule gives an actionable list; the t-test and ANOVA confirm the patterns
+aren't noise; the regression separates "this school serves harder-to-reach students" from "this school
+does better or worse than its students would predict", which is a fairer basis for judging schools.
 
 ---
 
