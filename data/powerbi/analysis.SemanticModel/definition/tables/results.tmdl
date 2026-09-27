@@ -1,0 +1,270 @@
+table results
+	lineageTag: c39f5001-2fd1-425a-b7f1-b2c7c6ed2bd1
+
+	measure '% Proficient' = DIVIDE(SUM(results[num_level_3_4]), CALCULATE(SUM(results[number_tested]), NOT ISBLANK(results[num_level_3_4])))
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: e3901047-c48a-474d-a816-313ea8fbcfff
+
+	measure 'Latest Year' = CALCULATE(MAX(results[year]), REMOVEFILTERS())
+		formatString: 0
+		displayFolder: Core
+		lineageTag: 7aad978c-aa2a-498f-9e22-11e585052cb0
+
+	measure '% Proficient (Latest)' =
+			VAR y = [Latest Year]
+			RETURN CALCULATE([% Proficient], results[breakdown] = "All", results[grade] = "All Grades", results[year] = y)
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 997a43e9-fbf1-4a93-95af-63cba6e08b71
+
+	measure '% Proficient (Baseline)' =
+			-- First comparable year: 2023 for ELA/Math (new standards), 2024 for Science (new exam)
+			VAR s = SELECTEDVALUE(results[subject])
+			VAR b = IF(s = "Science", 2024, 2023)
+			RETURN IF(NOT ISBLANK(s), CALCULATE([% Proficient], results[breakdown] = "All", results[grade] = "All Grades", results[year] = b))
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 3e17e7bf-ac2b-44b9-afaa-bdd55fd3b1b9
+
+	measure 'Change vs Baseline (pp)' = IF(NOT ISBLANK([% Proficient (Baseline)]), ([% Proficient (Latest)] - [% Proficient (Baseline)]) * 100)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Core
+		lineageTag: 5d45f36e-647e-44f8-be33-f27e2bd9a7d5
+
+	measure '% Proficient (Comparable Years)' =
+			-- Hides years before each subject's first comparable year
+			VAR s = SELECTEDVALUE(results[subject])
+			VAR y = SELECTEDVALUE(results[year])
+			VAR b = IF(s = "Science", 2024, 2023)
+			RETURN IF(y >= b, CALCULATE([% Proficient], results[breakdown] = "All", results[grade] = "All Grades"))
+		formatString: 0.0%
+		displayFolder: Trend
+		lineageTag: 574d8234-fd7a-41e4-ac98-0cd99e6be271
+
+	measure '% Proficient by Grade (Latest)' =
+			VAR y = [Latest Year]
+			RETURN IF(SELECTEDVALUE(results[grade]) <> "All Grades",
+			    CALCULATE([% Proficient], results[breakdown] = "All", results[year] = y))
+		formatString: 0.0%
+		displayFolder: Trend
+		lineageTag: b3f49909-0421-44f1-8bda-163bad22e9ae
+
+	measure '% Proficient by Group (Latest)' =
+			VAR y = [Latest Year]
+			RETURN CALCULATE([% Proficient], results[grade] = "All Grades", results[year] = y)
+		formatString: 0.0%
+		displayFolder: Groups
+		lineageTag: e3ee51a9-f5ce-4e25-9645-3a9e3d9bc988
+
+	measure 'ELA % Proficient' = CALCULATE([% Proficient (Latest)], results[level] = "citywide", results[subject] = "ELA")
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: c5977e88-4106-4830-afbf-dbc69a615107
+
+	measure 'ELA Change Label' =
+			VAR c = CALCULATE([Change vs Baseline (pp)], results[level] = "citywide", results[subject] = "ELA")
+			RETURN IF(c >= 0, "▲ ", "▼ ") & FORMAT(ABS(c), "0.0") & " pp vs 2023"
+		displayFolder: KPI
+		lineageTag: d77a1dab-ac79-4c97-9226-e1ef6331f4ec
+
+	measure 'Math % Proficient' = CALCULATE([% Proficient (Latest)], results[level] = "citywide", results[subject] = "Math")
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 6169b594-604d-4862-9301-c44b22da6eee
+
+	measure 'Math Change Label' =
+			VAR c = CALCULATE([Change vs Baseline (pp)], results[level] = "citywide", results[subject] = "Math")
+			RETURN IF(c >= 0, "▲ ", "▼ ") & FORMAT(ABS(c), "0.0") & " pp vs 2023"
+		displayFolder: KPI
+		lineageTag: c10c8ffe-00eb-4bdf-b168-269d25242d48
+
+	measure 'Science % Proficient' = CALCULATE([% Proficient (Latest)], results[level] = "citywide", results[subject] = "Science")
+		formatString: 0.0%
+		displayFolder: KPI
+		lineageTag: 32f3eb07-b31b-42c9-8684-8782099d9ffd
+
+	measure 'Science Change Label' =
+			VAR c = CALCULATE([Change vs Baseline (pp)], results[level] = "citywide", results[subject] = "Science")
+			RETURN IF(c >= 0, "▲ ", "▼ ") & FORMAT(ABS(c), "0.0") & " pp vs 2024"
+		displayFolder: KPI
+		lineageTag: 1ddef5b0-fc92-46f8-9a00-79b64b8ce0ec
+
+	measure 'Econ Disadv Gap (pp)' =
+			VAR y = [Latest Year]
+			VAR peers = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "Not Econ Disadv", results[grade] = "All Grades", results[year] = y)
+			VAR grp = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "Econ Disadv", results[grade] = "All Grades", results[year] = y)
+			RETURN (peers - grp) * 100
+		formatString: 0.0
+		displayFolder: Groups
+		lineageTag: 7e39b722-f2da-40d2-86f1-fee8af4b55d1
+
+	measure 'SWD Gap (pp)' =
+			VAR y = [Latest Year]
+			VAR peers = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "Not SWD", results[grade] = "All Grades", results[year] = y)
+			VAR grp = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "SWD", results[grade] = "All Grades", results[year] = y)
+			RETURN (peers - grp) * 100
+		formatString: 0.0
+		displayFolder: Groups
+		lineageTag: 51c2fe3e-415d-41f0-b6c6-99b2ad060c8e
+
+	measure 'Current ELL Gap (pp)' =
+			VAR y = [Latest Year]
+			VAR peers = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "Never ELL", results[grade] = "All Grades", results[year] = y)
+			VAR grp = CALCULATE([% Proficient], results[level] = "citywide", results[student_group] = "Current ELL", results[grade] = "All Grades", results[year] = y)
+			RETURN (peers - grp) * 100
+		formatString: 0.0
+		displayFolder: Groups
+		lineageTag: ba5809e7-3969-43cd-9cb5-4bf29007232e
+
+	column level
+		dataType: string
+		lineageTag: 74eedc03-e489-4beb-9fe7-de56f3703cd3
+		summarizeBy: none
+		sourceColumn: level
+
+	column location
+		dataType: string
+		lineageTag: 33a47963-7b2e-4c95-bb8a-5234cfb5d9a6
+		summarizeBy: none
+		sourceColumn: location
+
+	column school_name
+		dataType: string
+		lineageTag: ab36da1e-ec15-412c-b1b9-941e4d18fd71
+		summarizeBy: none
+		sourceColumn: school_name
+
+	column subject
+		dataType: string
+		lineageTag: c5f3402d-fca6-44bc-aa3f-0e01f19f1601
+		summarizeBy: none
+		sourceColumn: subject
+
+	column breakdown
+		dataType: string
+		lineageTag: a71428f6-464c-489a-a6c3-9e373020148e
+		summarizeBy: none
+		sourceColumn: breakdown
+
+	column student_group
+		dataType: string
+		lineageTag: 933a887c-089a-46fa-b230-87e0de5644d9
+		summarizeBy: none
+		sourceColumn: student_group
+
+	column grade
+		dataType: string
+		lineageTag: 734e3450-5deb-42ac-b857-af952b6d1fd7
+		summarizeBy: none
+		sourceColumn: grade
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c0ecee4c-df5f-4c7d-9e76-2b5d86f764f6
+		summarizeBy: none
+		sourceColumn: year
+
+	column number_tested
+		dataType: int64
+		formatString: 0
+		lineageTag: e65b5417-7f53-4690-8efc-a0df8e308257
+		summarizeBy: sum
+		sourceColumn: number_tested
+
+	column mean_scale_score
+		dataType: double
+		lineageTag: d2a9b4ec-4acb-4890-aabc-5c63d868c31d
+		summarizeBy: none
+		sourceColumn: mean_scale_score
+
+	column num_level_1
+		dataType: int64
+		formatString: 0
+		lineageTag: e9c013ff-17db-4fac-a833-5a3383f699b7
+		summarizeBy: sum
+		sourceColumn: num_level_1
+
+	column pct_level_1
+		dataType: double
+		lineageTag: a0ffb382-0649-4f4b-8e83-9931df1e33cf
+		summarizeBy: none
+		sourceColumn: pct_level_1
+
+	column num_level_2
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dc3db4b-8069-41be-84ff-dd9176ee9faf
+		summarizeBy: sum
+		sourceColumn: num_level_2
+
+	column pct_level_2
+		dataType: double
+		lineageTag: 4daa4df6-7305-4515-ad29-53db3e975411
+		summarizeBy: none
+		sourceColumn: pct_level_2
+
+	column num_level_3
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f03f5c3-f328-4f46-8d23-af13b90c9627
+		summarizeBy: sum
+		sourceColumn: num_level_3
+
+	column pct_level_3
+		dataType: double
+		lineageTag: f74b5763-2df6-467e-aec2-f0387ab09b92
+		summarizeBy: none
+		sourceColumn: pct_level_3
+
+	column num_level_4
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c14eea-2ea2-4b04-a530-e98b11eb9e21
+		summarizeBy: sum
+		sourceColumn: num_level_4
+
+	column pct_level_4
+		dataType: double
+		lineageTag: a88f971e-971b-413f-a27c-2eb5d5bea177
+		summarizeBy: none
+		sourceColumn: pct_level_4
+
+	column num_level_3_4
+		dataType: int64
+		formatString: 0
+		lineageTag: a619ebb6-8efe-4355-8fbc-fce2ecf2f471
+		summarizeBy: sum
+		sourceColumn: num_level_3_4
+
+	column pct_level_3_4
+		dataType: double
+		lineageTag: 519a2a4a-7b3c-464c-8c1e-df21846e4b56
+		summarizeBy: none
+		sourceColumn: pct_level_3_4
+
+	column district
+		dataType: int64
+		formatString: 0
+		lineageTag: 98f6f845-85ad-4347-8276-4ae90d2ec37c
+		summarizeBy: none
+		sourceColumn: district
+
+	column borough
+		dataType: string
+		lineageTag: 30f0e2a7-4dc2-4799-bba0-ab188d97d1ad
+		summarizeBy: none
+		sourceColumn: borough
+
+	partition results = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\ANKUR715", "NYCPS"),
+				    Results = Source{[Schema = "dbo", Item = "v_results_powerbi"]}[Data]
+				in
+				    Results
+
+	annotation PBI_ResultType = Table
+

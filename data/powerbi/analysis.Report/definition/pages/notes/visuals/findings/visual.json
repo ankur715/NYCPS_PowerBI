@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "findings",
+  "position": {
+    "x": 20,
+    "y": 84,
+    "z": 1000,
+    "width": 400,
+    "height": 616,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. ELA reversed in 2026 while Math and Science kept climbing. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
+                    }
+                  },
+                  {
+                    "value": "ELA went 51.7% (2023) → 49.1% → 56.3% → 50.3%, a 6-point one-year drop to below its 2023 baseline. Math rose 7.1 pp to 57.0% and Science 11.7 pp to 44.8% since 2024. The ELA swing is the largest in the comparable data and should be verified before it is read as a change in learning.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Student-group gaps dwarf year-to-year movement. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
+                    }
+                  },
+                  {
+                    "value": "Students with disabilities trail peers by 29–37 pp, economically disadvantaged students by 25–29 pp and current ELLs by 30–51 pp (widest in ELA). Within the same school the economic gap is narrower (median 18 pp in ELA vs. ~29 pp citywide), so which school a student attends explains much of it.",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Struggling schools concentrate by place and subject. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
+                    }
+                  },
+                  {
+                    "value": "525 of ~1,090 schools (50+ tested) are flagged in at least one subject; 69 schools meet both criteria (78 school-subject flags). Brooklyn and the Bronx hold nearly two-thirds of flagged ELA schools; Queens carries a disproportionate share of Science flags (37 of 117).",
+                    "textStyle": {
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

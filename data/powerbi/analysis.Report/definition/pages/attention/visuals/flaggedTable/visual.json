@@ -1,0 +1,314 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "flaggedTable",
+  "position": {
+    "x": 396,
+    "y": 170,
+    "z": 9000,
+    "height": 530,
+    "width": 864,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "dbn"
+                }
+              },
+              "queryRef": "School Attention.dbn",
+              "nativeQueryRef": "dbn",
+              "displayName": "DBN"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "school_name"
+                }
+              },
+              "queryRef": "School Attention.school_name",
+              "nativeQueryRef": "school_name",
+              "displayName": "School"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "subject"
+                }
+              },
+              "queryRef": "School Attention.subject",
+              "nativeQueryRef": "subject",
+              "displayName": "Subject"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "number_tested"
+                }
+              },
+              "queryRef": "School Attention.number_tested",
+              "nativeQueryRef": "number_tested",
+              "displayName": "Tested"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "pct_prev"
+                }
+              },
+              "queryRef": "School Attention.pct_prev",
+              "nativeQueryRef": "pct_prev",
+              "displayName": "% prof. 2025"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "pct_proficient"
+                }
+              },
+              "queryRef": "School Attention.pct_proficient",
+              "nativeQueryRef": "pct_proficient",
+              "displayName": "% prof. 2026"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "change"
+                }
+              },
+              "queryRef": "School Attention.change",
+              "nativeQueryRef": "change",
+              "displayName": "Change (pp)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "bottom_decile"
+                }
+              },
+              "queryRef": "School Attention.bottom_decile",
+              "nativeQueryRef": "bottom_decile",
+              "displayName": "Bottom 10%"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "School Attention"
+                    }
+                  },
+                  "Property": "dropped_10"
+                }
+              },
+              "queryRef": "School Attention.dropped_10",
+              "nativeQueryRef": "dropped_10",
+              "displayName": "10+ pt drop"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "School Attention"
+                  }
+                },
+                "Property": "pct_proficient"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Flagged schools (lowest % proficient first)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F4E79'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "flaggedOnly",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "School Attention"
+              }
+            },
+            "Property": "flagged"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "School Attention",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "flagged"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

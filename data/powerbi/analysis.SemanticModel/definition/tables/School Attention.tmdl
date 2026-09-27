@@ -1,0 +1,187 @@
+table 'School Attention'
+	lineageTag: c50a95f2-b895-497b-96e0-626278724883
+
+	measure 'Flagged Schools' = CALCULATE(DISTINCTCOUNT('School Attention'[dbn]), 'School Attention'[flagged] = TRUE())
+		formatString: #,0
+		lineageTag: 15fde864-c3f8-4d47-bfb0-a996fad476b7
+
+	measure 'Schools Evaluated' = DISTINCTCOUNT('School Attention'[dbn])
+		formatString: #,0
+		lineageTag: 7f8f55d4-0afa-4bcb-be9e-7a21ddac4d6a
+
+	measure 'Flagged Label' = "of " & FORMAT([Schools Evaluated], "#,0") & " schools (50+ tested)"
+		lineageTag: 963c7da3-7a33-4b61-b3dc-6fde2deba393
+
+	measure Flags = CALCULATE(COUNTROWS('School Attention'), 'School Attention'[flagged] = TRUE())
+		formatString: #,0
+		lineageTag: e19482f1-51d7-4916-b4a7-17588091de9e
+
+	measure 'Bottom 10% Flags' = CALCULATE(COUNTROWS('School Attention'), 'School Attention'[bottom_decile] = TRUE())
+		formatString: #,0
+		lineageTag: f37ecc82-8348-4737-99ea-0458ead76c1c
+
+	measure '10pt Drop Flags' = CALCULATE(COUNTROWS('School Attention'), 'School Attention'[dropped_10] = TRUE())
+		formatString: #,0
+		lineageTag: b0d84b3d-2065-4112-a925-6f7a056736a4
+
+	measure 'Both Flags' = CALCULATE(COUNTROWS('School Attention'), 'School Attention'[both] = TRUE())
+		formatString: #,0
+		lineageTag: 0dbb6398-7dca-4d88-9473-714ef94b5419
+
+	column subject
+		dataType: string
+		lineageTag: 6cd906b1-c05e-4606-a322-1f4e2747183a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [subject]
+
+	column dbn
+		dataType: string
+		lineageTag: a7c50735-10be-4a59-8fef-14136c283331
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dbn]
+
+	column school_name
+		dataType: string
+		lineageTag: 3f0d5b9e-ff99-47d9-a5f8-f3ee193348d8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [school_name]
+
+	column borough
+		dataType: string
+		lineageTag: b214a5ba-dda1-49bd-9718-a66a8ea2ba17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [borough]
+
+	column district
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b81781b-2c46-4d43-9931-1ec8133cb61f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [district]
+
+	column number_tested
+		dataType: int64
+		formatString: #,0
+		lineageTag: 67265cea-dd99-4919-a6df-8b176d23f5dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [number_tested]
+
+	column pct_proficient
+		dataType: double
+		formatString: 0.0
+		lineageTag: 83eca14b-cfea-49af-be97-3b747c5e2d06
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [pct_proficient]
+
+	column pct_level_1
+		dataType: double
+		formatString: 0.0
+		lineageTag: 93ed45dc-360f-4522-8286-c25d7f741762
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [pct_level_1]
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 97499422-9b02-4177-936c-4e4a72ab304d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [rank]
+
+	column schools_in_subject
+		dataType: int64
+		formatString: 0
+		lineageTag: ef5c136d-6e49-46c1-96c3-7eb3150ccce1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [schools_in_subject]
+
+	column pct_prev
+		dataType: double
+		formatString: 0.0
+		lineageTag: 14066878-574f-4d2e-87c0-d052d4b67c97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [pct_prev]
+
+	column change
+		dataType: double
+		formatString: +0.0;-0.0;0.0
+		lineageTag: d2d7685e-3394-4885-8f90-27873e7f049d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [change]
+
+	column bottom_decile
+		dataType: boolean
+		lineageTag: 3de64d18-fe75-4acd-a6fe-87141ea741a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [bottom_decile]
+
+	column dropped_10
+		dataType: boolean
+		lineageTag: 5723cb4e-b5b3-4bf0-8a88-e36c4faf55ec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dropped_10]
+
+	column both
+		dataType: boolean
+		lineageTag: 991cb2ec-0442-491d-a18c-65d90bc92dc1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [both]
+
+	column flagged
+		dataType: boolean
+		lineageTag: c7d83bdd-23ac-4c13-b29f-df1c7e1b2f37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [flagged]
+
+	partition 'School Attention' = calculated
+		mode: import
+		source =
+				VAR latest = MAX(results[year])
+				VAR cur =
+				    SELECTCOLUMNS(
+				        FILTER(results,
+				            results[level] = "school" && results[breakdown] = "All" && results[grade] = "All Grades"
+				                && results[year] = latest && results[number_tested] >= 50 && NOT ISBLANK(results[pct_level_3_4])),
+				        "subject", results[subject], "dbn", results[location], "school_name", results[school_name],
+				        "borough", results[borough], "district", results[district], "number_tested", results[number_tested],
+				        "pct_proficient", results[pct_level_3_4], "pct_level_1", results[pct_level_1])
+				VAR prev =
+				    SELECTCOLUMNS(
+				        FILTER(results,
+				            results[level] = "school" && results[breakdown] = "All" && results[grade] = "All Grades"
+				                && results[year] = latest - 1),
+				        "p_subject", results[subject], "p_dbn", results[location], "p_pct", results[pct_level_3_4])
+				VAR ranked =
+				    ADDCOLUMNS(cur,
+				        // position within the subject, lowest % proficient first (ties broken by DBN)
+				        "rank", VAR s = [subject] VAR p = [pct_proficient] VAR d = [dbn]
+				            RETURN COUNTROWS(FILTER(cur, [subject] = s && ([pct_proficient] < p || ([pct_proficient] = p && [dbn] < d)))) + 1,
+				        "schools_in_subject", VAR s = [subject] RETURN COUNTROWS(FILTER(cur, [subject] = s)),
+				        "pct_prev", VAR s = [subject] VAR d = [dbn] RETURN MAXX(FILTER(prev, [p_subject] = s && [p_dbn] = d), [p_pct]))
+				VAR changed =
+				    ADDCOLUMNS(ranked,
+				        "change", IF(NOT ISBLANK([pct_prev]), [pct_proficient] - [pct_prev]),
+				        // NTILE(10): the first group holds CEILING(n / 10) schools
+				        "bottom_decile", [rank] <= CEILING([schools_in_subject] / 10, 1))
+				VAR flagged =
+				    ADDCOLUMNS(changed, "dropped_10", NOT ISBLANK([change]) && [change] <= -10)
+				RETURN
+				    ADDCOLUMNS(flagged,
+				        "both", [bottom_decile] && [dropped_10],
+				        "flagged", [bottom_decile] || [dropped_10])
+
