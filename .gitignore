@@ -1,19 +1,13 @@
-# Python
+# Only scripts and the README are versioned. Data, the Power BI project, the PDF/HTML dashboards and
+# local docs are produced by the scripts (see README "How to run") and stay out of the repository.
+*
+!*/
+!.gitignore
+!README.md
+!*.py
+!sql/*.sql
+!data/powerbi/results.pq
+
+# Never descend into these, even for .py files
 .venv/
 __pycache__/
-
-# Source data and generated tables - re-created by `python extract.py`
-# (Excel files re-download from InfoHub; SQLite db and SQL Server load are rebuilt from them)
-data/*.xlsx
-data/*.db
-data/*.tsv
-data/powerbi/results.csv
-
-# Power BI: local data cache and per-user settings (open analysis.pbip and Refresh to rebuild)
-**/.pbi/cache.abf
-**/.pbi/localSettings.json
-# Original single-file report, superseded by the analysis.pbip project
-data/powerbi/analysis.pbix
-
-# Duplicate of dashboard_powerbi.pdf
-analysis.pdf
