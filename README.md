@@ -8,7 +8,9 @@ needed — built as a Data Analyst technical assessment.
 
 This repository holds the **scripts** (ETL, SQL Server objects, analysis, Power BI generator) and this
 description. Data files and rendered outputs (Excel downloads, SQLite database, Power BI project,
-`dashboard_powerbi.pdf`, `dashboard.html`) are produced by the scripts and are not committed.
+`dashboard.html`) are produced by the scripts and are not committed. The exported dashboard
+[`data/powerbi/dashboard_powerbi.pdf`](data/powerbi/dashboard_powerbi.pdf) and its page-by-page guide
+[`data/powerbi/README.md`](data/powerbi/README.md) are included for reading.
 
 **Contents**
 1. [Assessment deliverables](#1-assessment-deliverables)
@@ -30,7 +32,7 @@ description. Data files and rendered outputs (Excel downloads, SQLite database, 
 | Requirement | Where |
 | --- | --- |
 | Dashboard built with a method of choice | Power BI (6 pages), built from `data/powerbi/build_pbip.py`; an HTML version is produced by `analysis.py` |
-| Copy of the dashboard as a PDF | `dashboard_powerbi.pdf`, exported from Power BI (File ▸ Export ▸ Export to PDF) |
+| Copy of the dashboard as a PDF | [`data/powerbi/dashboard_powerbi.pdf`](data/powerbi/dashboard_powerbi.pdf), exported from Power BI (File ▸ Export ▸ Export to PDF); every box is described in [`data/powerbi/README.md`](data/powerbi/README.md) |
 | Up to three key findings | [§2](#2-key-findings); also page 6 of the dashboard |
 | Data-quality issues, assumptions, limitations | [§3](#3-data-quality-assumptions-and-limitations); also page 6 |
 | Recommended next steps | [§4](#4-recommended-next-steps); also page 6 |
@@ -355,6 +357,9 @@ PDF page was reviewed.
 
 ## 9. Dashboard — figure-by-figure guide
 
+A summary per page; the detailed box-by-box guide with every value is in
+[`data/powerbi/README.md`](data/powerbi/README.md).
+
 All 2026 figures are for grades 3–8 combined unless a grade is shown.
 
 ### Page 1 — Overview
@@ -445,3 +450,5 @@ ODBC Driver 17 and `bcp`; Power BI Desktop.
 | `sql/01_create_database.sql` … `04_powerbi_view.sql` | SQL Server database, tables, merge procedure, view |
 | `data/powerbi/build_pbip.py` | generates the Power BI model (TMDL) and report pages (PBIR) |
 | `data/powerbi/results.pq` | alternative Power Query that builds the table from the Excel files |
+| `data/powerbi/README.md` | page-by-page, box-by-box guide to the dashboard |
+| `data/powerbi/dashboard_powerbi.pdf` | the dashboard exported to PDF (6 pages) |

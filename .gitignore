@@ -11,3 +11,7 @@
 # Never descend into these, even for .py files
 .venv/
 __pycache__/
+
+# Dashboard guide and its PDF export
+!data/powerbi/README.md
+!data/powerbi/dashboard_powerbi.pdf
